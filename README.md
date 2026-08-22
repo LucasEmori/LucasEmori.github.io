@@ -1,8 +1,8 @@
-# PetShop AuAu - Fase 1
+# PetShop AuAu
 
-Projeto da disciplina de Sistemas Web - PUC.
+Site do PetShop AuAu, projeto da disciplina de Sistemas Web (PUC).
 
-Sistema web para um petshop, construído apenas com HTML puro (sem CSS, sem Bootstrap, sem JavaScript), conforme requisitos da Fase 1.
+Site feito só com HTML, sem CSS e sem JavaScript (requisito da Fase 1).
 
 ## Site publicado (GitHub Pages)
 

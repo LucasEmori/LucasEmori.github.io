@@ -10,19 +10,19 @@
 
 ### Objetivo
 
-Desenvolver um sistema web de front-end para o **PetShop AuAu**, uma plataforma online voltada ao comércio de produtos e serviços para animais de estimação. Nesta fase 1, o foco é a construção das páginas HTML com estrutura semântica básica, sem customização visual (sem CSS ou Bootstrap) e sem funcionalidades em JavaScript.
+O objetivo deste projeto é desenvolver o front-end de um sistema web para o PetShop AuAu. O site deve servir como um catálogo online para exibir os produtos separados por categorias e os serviços oferecidos pelo estabelecimento, permitindo que os clientes conheçam as opções disponíveis.
 
 ### Metas
 
-As atividades específicas para atingir o objetivo desta fase são:
+As atividades planejadas para atingir o objetivo foram:
 
-1. **Identificar os requisitos do sistema** — levantar as categorias de produtos e os serviços a serem exibidos, conforme definido na especificação da disciplina.
-2. **Definir a estrutura do site** — planejar as páginas necessárias e o conteúdo de cada uma (início, produtos, serviços, sobre, contato).
-3. **Codificar as páginas HTML** — criar os arquivos `.html` com estrutura semântica correta: cabeçalho (`header`), corpo (`main`) e rodapé (`footer`).
-4. **Preencher o catálogo de produtos** — inserir ao menos 2 produtos por categoria (foto, descrição e valor).
-5. **Listar os serviços** — apresentar os serviços de banho e tosa, indicando valor e disponibilidade de tele-busca.
-6. **Publicar no GitHub** — criar repositório, enviar os arquivos e ativar o GitHub Pages.
-7. **Elaborar arquivo de ajuda (README.md)** — descrever as funcionalidades do site para o usuário.
+1. Levantar os requisitos do site: categorias de produtos e opções de serviços (banho e tosa com/sem tele-busca).
+2. Estruturar o mapa do site com as páginas: Início, Produtos, Serviços, Sobre e Contato.
+3. Desenvolver o código HTML de todas as páginas utilizando as tags de estruturação corretas (header, nav, main, footer).
+4. Cadastrar 6 produtos no sistema, sendo 2 para cada uma das 3 categorias principais.
+5. Cadastrar os serviços oferecidos com suas respectivas regras de tele-busca.
+6. Publicar o projeto utilizando o GitHub Pages.
+7. Escrever o arquivo README de ajuda descrevendo as funcionalidades.
 
 ---
 
@@ -30,7 +30,7 @@ As atividades específicas para atingir o objetivo desta fase são:
 
 > **Repositório:** https://github.com/LucasEmori/LucasEmori.github.io
 
-Arquivos presentes no repositório:
+Arquivos principais do projeto:
 
 | Arquivo | Descrição |
 |---|---|
