@@ -48,13 +48,6 @@ Arquivos presentes no repositório:
 
 > **Site publicado:** https://github.com/LucasEmori/LucasEmori.github.io
 
-Para ativar o GitHub Pages:
-1. Abra o repositório no GitHub
-2. Vá em **Settings > Pages**
-3. Em "Branch", selecione `main` e pasta `/ (root)`
-4. Clique em **Save**
-5. Aguarde alguns minutos — o link acima passará a funcionar
-
 ---
 
 ## 4. Estrutura do Sistema
