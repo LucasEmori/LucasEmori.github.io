@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PetShop AuAu - Agendamento</title>
+
+    <!-- CSS do Bootstrap (via CDN) usado para deixar o site mais bonito e responsivo -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS próprio com as customizações do petshop -->
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header>
+        <!-- barra de navegação feita com o componente Navbar do Bootstrap -->
+        <nav class="navbar navbar-expand-lg menu-azul" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                        <!-- icone de patinha em SVG ao lado do nome do petshop -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-heart-paw mb-1 me-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 224c-79.4 0-144 55.5-144 118.2 0 44.1 31.3 74.8 62.3 74.8 17.7 0 34.5-11.3 47.4-19.3 6.9-4.3 14.5-8.6 21.7-10.1 4.1-.8 8.5-.8 12.6 0 7.2 1.5 14.8 5.8 21.7 10.1 12.9 8 29.7 19.3 47.4 19.3 31 0 62.3-30.7 62.3-74.8C400 279.5 335.4 224 256 224zM148.3 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S173.3 96 148.3 96zM363.7 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S388.7 96 363.7 96zM92.9 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S112.6 224 92.9 224zM419.1 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S438.8 224 419.1 224z"/></svg>
+                        PetShop AuAu</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="agendamento.html">Agendamento</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastre-se</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2 class="mt-4">Agendamento de Serviços</h2>
+        <p>Escolha o serviço, a forma de agendamento (tele-busca ou entrega no local) e o dia e horário desejados.</p>
+
+        <!-- mensagem de sucesso que aparece após agendar (controlada pelo JavaScript) -->
+        <div id="msg-agendamento" class="alert alert-success msg-sucesso" role="alert">
+            ✔ Agendamento registrado! Em breve entraremos em contato pelo telefone informado no cadastro para confirmar.
+        </div>
+
+        <!-- ===== Formulário de agendamento ===== -->
+        <form id="form-agendamento" onsubmit="confirmaAgendamento(event)">
+
+            <h3>1. Escolha o serviço</h3>
+            <!-- radio buttons para escolher um dos serviços -->
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="servico" id="servico-banho-tosa" value="banho-tosa">
+                <label class="form-check-label" for="servico-banho-tosa">
+                    Banho e Tosa - <span class="valor">R$ 60,00</span>
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="servico" id="servico-banho-simples" value="banho-simples">
+                <label class="form-check-label" for="servico-banho-simples">
+                    Banho Simples - <span class="valor">R$ 35,00</span>
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="servico" id="servico-tosa-higienica" value="tosa-higienica">
+                <label class="form-check-label" for="servico-tosa-higienica">
+                    Tosa Higiênica - <span class="valor">R$ 25,00</span>
+                </label>
+            </div>
+
+            <h3 class="mt-4">2. Forma de agendamento</h3>
+            <!-- radio buttons para escolher entre tele-busca e entrega no local -->
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="modalidade" id="tele-busca" value="tele-busca">
+                <label class="form-check-label" for="tele-busca">
+                    Tele-busca: buscamos seu pet em casa e devolvemos após o serviço (+ R$ 20,00 - raio até 10km)
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="modalidade" id="entrega-local" value="local" checked>
+                <label class="form-check-label" for="entrega-local">
+                    Entrega do pet no local: você traz e busca seu pet no petshop (sem taxa extra)
+                </label>
+            </div>
+
+            <h3 class="mt-4">3. Dados do pet</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="pet-nome" class="form-label">Nome do pet <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="pet-nome" name="pet-nome" placeholder="Nome do seu pet" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="tutor-telefone" class="form-label">Telefone de contato <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="tutor-telefone" name="tutor-telefone" placeholder="(00) 00000-0000" maxlength="15" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="pet-porte" class="form-label">Porte do pet</label>
+                    <!-- lista de opções para o porte do pet -->
+                    <select class="form-select" id="pet-porte" name="pet-porte">
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio" selected>Médio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 class="mt-4">4. Dia e horário (calendário)</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <!-- calendário para escolher o dia (a data mínima é hoje, definida pelo JavaScript) -->
+                    <label for="data-agendamento" class="form-label">Dia do agendamento <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="data-agendamento" name="data-agendamento" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <!-- lista de horários disponíveis -->
+                    <label for="hora-agendamento" class="form-label">Horário <span class="text-danger">*</span></label>
+                    <select class="form-select" id="hora-agendamento" name="hora-agendamento" required>
+                        <option value="">Escolha o horário...</option>
+                        <option value="08:00">08:00</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <!-- caixa que mostra o valor total calculado pelo JavaScript em tempo real -->
+                    <label class="form-label">Valor estimado</label>
+                    <div id="caixa-valor">
+                        Total: <span id="valor-estimado" class="valor">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="obs-agendamento" class="form-label">Observações</label>
+                <textarea class="form-control" id="obs-agendamento" name="obs-agendamento" rows="2" placeholder="Alguma informação importante sobre seu pet?"></textarea>
+            </div>
+
+            <!-- botões de enviar e limpar -->
+            <button type="submit" class="btn btn-primary mb-4">Confirmar agendamento</button>
+            <button type="reset" class="btn btn-secondary mb-4">Limpar</button>
+        </form>
+        <!-- ===== fim do formulário de agendamento ===== -->
+
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-1">PetShop AuAu - Todos os direitos reservados</p>
+            <p class="mb-1">Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
+            <p class="mb-1">Telefone: (11) 99999-9999 | E-mail: contato@petshopauau.com.br</p>
+            <nav>
+                <a href="index.html">Início</a> |
+                <a href="produtos.html">Produtos</a> |
+                <a href="servicos.html">Serviços</a> |
+                <a href="agendamento.html">Agendamento</a> |
+                <a href="cadastro.html">Cadastre-se</a> |
+                <a href="sobre.html">Sobre</a> |
+                <a href="contato.html">Contato</a>
+            </nav>
+            <!-- data e hora atuais, preenchidas automaticamente pelo JavaScript -->
+            <p class="mb-1">Agora: <span id="data-hora"></span></p>
+            <p>Desenvolvido para fins educacionais - Disciplina Sistemas Web</p>
+        </div>
+    </footer>
+
+    <!-- JS do Bootstrap (necessário para o menu funcionar) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- funções JavaScript próprias do petshop -->
+    <script src="js/funcoes.js"></script>
+</body>
+</html>

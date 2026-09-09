@@ -2,67 +2,112 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PetShop AuAu - Contato</title>
+
+    <!-- CSS do Bootstrap (via CDN) usado para deixar o site mais bonito e responsivo -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS próprio com as customizações do petshop -->
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
     <header>
-        <h1>PetShop AuAu</h1>
-        <nav>
-            <a href="index.html">Início</a> |
-            <a href="produtos.html">Produtos</a> |
-            <a href="servicos.html">Serviços</a> |
-            <a href="sobre.html">Sobre</a> |
-            <a href="contato.html">Contato</a>
+        <!-- barra de navegação feita com o componente Navbar do Bootstrap -->
+        <nav class="navbar navbar-expand-lg menu-azul" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                        <!-- icone de patinha em SVG ao lado do nome do petshop -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-heart-paw mb-1 me-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 224c-79.4 0-144 55.5-144 118.2 0 44.1 31.3 74.8 62.3 74.8 17.7 0 34.5-11.3 47.4-19.3 6.9-4.3 14.5-8.6 21.7-10.1 4.1-.8 8.5-.8 12.6 0 7.2 1.5 14.8 5.8 21.7 10.1 12.9 8 29.7 19.3 47.4 19.3 31 0 62.3-30.7 62.3-74.8C400 279.5 335.4 224 256 224zM148.3 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S173.3 96 148.3 96zM363.7 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S388.7 96 363.7 96zM92.9 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S112.6 224 92.9 224zM419.1 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S438.8 224 419.1 224z"/></svg>
+                        PetShop AuAu</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastre-se</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
-        <hr>
     </header>
 
-    <main>
-        <h2>Fale Conosco</h2>
-        <p>Preencha o formulário abaixo para entrar em contato conosco.</p>
+    <main class="container">
+        <h2 class="mt-4">Fale Conosco</h2>
+        <p>Preencha o formulário abaixo para entrar em contato conosco. Os campos com <span class="text-danger">*</span> são obrigatórios.</p>
 
-        <form action="#" method="post">
-            <label for="nome">Nome:</label><br>
-            <input type="text" id="nome" name="nome" required><br><br>
+        <!-- o formulário usa o método POST para enviar os dados (Aula 6) -->
+        <div class="row">
+            <div class="col-md-8">
+                <form action="#" method="post">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nome" name="nome" placeholder="Digite seu nome" required>
+                    </div>
 
-            <label for="email">E-mail:</label><br>
-            <input type="email" id="email" name="email" required><br><br>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
 
-            <label for="assunto">Assunto:</label><br>
-            <select id="assunto" name="assunto">
-                <option value="duvida">Dúvida</option>
-                <option value="orcamento">Orçamento</option>
-                <option value="sugestao">Sugestão</option>
-                <option value="reclamacao">Reclamação</option>
-            </select><br><br>
+                    <div class="mb-3">
+                        <label for="assunto" class="form-label">Assunto</label>
+                        <select class="form-select" id="assunto" name="assunto">
+                            <option value="duvida">Dúvida</option>
+                            <option value="orcamento">Orçamento</option>
+                            <option value="sugestao">Sugestão</option>
+                            <option value="reclamacao">Reclamação</option>
+                        </select>
+                    </div>
 
-            <label for="mensagem">Mensagem:</label><br>
-            <textarea id="mensagem" name="mensagem" rows="5" cols="40" required></textarea><br><br>
+                    <div class="mb-3">
+                        <label for="mensagem" class="form-label">Mensagem <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="mensagem" name="mensagem" rows="5" required></textarea>
+                    </div>
 
-            <input type="submit" value="Enviar">
-            <input type="reset" value="Limpar">
-        </form>
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                    <button type="reset" class="btn btn-secondary">Limpar</button>
+                </form>
+            </div>
 
-        <h3>Outras Formas de Contato</h3>
-        <p>Telefone: (11) 99999-9999</p>
-        <p>WhatsApp: (11) 99999-9999</p>
-        <p>E-mail: contato@petshopauau.com.br</p>
-        <p>Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
+            <div class="col-md-4">
+                <h3 class="mt-3">Outras Formas de Contato</h3>
+                <p>Telefone: (11) 99999-9999</p>
+                <p>WhatsApp: (11) 99999-9999</p>
+                <p>E-mail: contato@petshopauau.com.br</p>
+                <p>Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
+            </div>
+        </div>
     </main>
 
-    <footer>
-        <hr>
-        <p>PetShop AuAu - Todos os direitos reservados</p>
-        <p>Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
-        <p>Telefone: (11) 99999-9999 | E-mail: contato@petshopauau.com.br</p>
-        <nav>
-            <a href="index.html">Início</a> |
-            <a href="produtos.html">Produtos</a> |
-            <a href="servicos.html">Serviços</a> |
-            <a href="sobre.html">Sobre</a> |
-            <a href="contato.html">Contato</a>
-        </nav>
-        <p>Desenvolvido para fins educacionais - Disciplina Sistemas Web</p>
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-1">PetShop AuAu - Todos os direitos reservados</p>
+            <p class="mb-1">Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
+            <p class="mb-1">Telefone: (11) 99999-9999 | E-mail: contato@petshopauau.com.br</p>
+            <nav>
+                <a href="index.html">Início</a> |
+                <a href="produtos.html">Produtos</a> |
+                <a href="servicos.html">Serviços</a> |
+                <a href="agendamento.html">Agendamento</a> |
+                <a href="cadastro.html">Cadastre-se</a> |
+                <a href="sobre.html">Sobre</a> |
+                <a href="contato.html">Contato</a>
+            </nav>
+            <!-- data e hora atuais, preenchidas automaticamente pelo JavaScript -->
+            <p class="mb-1">Agora: <span id="data-hora"></span></p>
+            <p>Desenvolvido para fins educacionais - Disciplina Sistemas Web</p>
+        </div>
     </footer>
+
+    <!-- JS do Bootstrap (necessário para o menu funcionar) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- funções JavaScript próprias do petshop -->
+    <script src="js/funcoes.js"></script>
 </body>
 </html>

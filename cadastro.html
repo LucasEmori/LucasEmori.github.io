@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PetShop AuAu - Cadastro</title>
+
+    <!-- CSS do Bootstrap (via CDN) usado para deixar o site mais bonito e responsivo -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS próprio com as customizações do petshop -->
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header>
+        <!-- barra de navegação feita com o componente Navbar do Bootstrap -->
+        <nav class="navbar navbar-expand-lg menu-azul" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                        <!-- icone de patinha em SVG ao lado do nome do petshop -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-heart-paw mb-1 me-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 224c-79.4 0-144 55.5-144 118.2 0 44.1 31.3 74.8 62.3 74.8 17.7 0 34.5-11.3 47.4-19.3 6.9-4.3 14.5-8.6 21.7-10.1 4.1-.8 8.5-.8 12.6 0 7.2 1.5 14.8 5.8 21.7 10.1 12.9 8 29.7 19.3 47.4 19.3 31 0 62.3-30.7 62.3-74.8C400 279.5 335.4 224 256 224zM148.3 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S173.3 96 148.3 96zM363.7 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S388.7 96 363.7 96zM92.9 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S112.6 224 92.9 224zM419.1 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S438.8 224 419.1 224z"/></svg>
+                        PetShop AuAu</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="cadastro.html">Cadastre-se</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2 class="mt-4">Cadastro de Cliente e Pet</h2>
+        <p>Preencha os dados abaixo para se cadastrar no PetShop AuAu. Os campos com <span class="text-danger">*</span> são obrigatórios.</p>
+
+        <!-- mensagem de sucesso que aparece quando o cadastro é enviado (controlada pelo JavaScript) -->
+        <div id="msg-cadastro" class="alert alert-success msg-sucesso" role="alert">
+            <span id="texto-sucesso"></span>
+        </div>
+
+        <!-- ===== Formulário de cadastro ===== -->
+        <form id="form-cadastro" onsubmit="confirmaCadastro(event)">
+
+            <h3>Dados do Cliente</h3>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <!-- campo de texto obrigatório -->
+                    <label for="nome" class="form-label">Nome completo <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <!-- campo com máscara de CPF (11 dígitos) -->
+                    <label for="cpf" class="form-label">CPF <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <!-- campo de data de nascimento -->
+                    <label for="nascimento" class="form-label">Data de nascimento</label>
+                    <input type="date" class="form-control" id="nascimento" name="nascimento">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="endereco" class="form-label">Endereço <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="endereco" name="endereco" placeholder="Rua, número, bairro" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="cidade" class="form-label">Cidade <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="cidade" name="cidade" placeholder="Sua cidade" required>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label for="cep" class="form-label">CEP</label>
+                    <input type="text" class="form-control" id="cep" name="cep" placeholder="00000-000" maxlength="9">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <!-- campo de e-mail (o navegador valida o formato automaticamente) -->
+                    <label for="email" class="form-label">E-mail <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="telefone" class="form-label">Telefone/WhatsApp <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label d-block">Sexo</label>
+                    <!-- radio buttons para escolher o sexo -->
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="sexo" id="sexo-feminino" value="feminino">
+                        <label class="form-check-label" for="sexo-feminino">Feminino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="sexo" id="sexo-masculino" value="masculino">
+                        <label class="form-check-label" for="sexo-masculino">Masculino</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="sexo" id="sexo-outro" value="outro">
+                        <label class="form-check-label" for="sexo-outro">Outro</label>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="mt-4">Dados do Pet</h3>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="pet-nome-cad" class="form-label">Nome do pet <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="pet-nome-cad" name="pet-nome-cad" placeholder="Nome do seu pet" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="pet-raca" class="form-label">Raça <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="pet-raca" name="pet-raca" placeholder="Ex: Poodle, SRD (vira-lata)..." required>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <!-- campo numérico para a idade do pet -->
+                    <label for="pet-idade" class="form-label">Idade (anos) <span class="text-danger">*</span></label>
+                    <input type="number" class="form-control" id="pet-idade" name="pet-idade" min="0" max="30" placeholder="0" required>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <label class="form-label d-block">Espécie</label>
+                    <!-- radio buttons para a espécie do pet -->
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="pet-especie" id="pet-cao" value="cão" checked>
+                        <label class="form-check-label" for="pet-cao">Cão</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="pet-especie" id="pet-gato" value="gato">
+                        <label class="form-check-label" for="pet-gato">Gato</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="pet-observacoes" class="form-label">Observações de saúde do pet</label>
+                    <textarea class="form-control" id="pet-observacoes" name="pet-observacoes" rows="3" placeholder="Ex: alergias, medicamentos, comportamento..."></textarea>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label d-block">Serviços de interesse:</label>
+                    <!-- checkboxes para marcar vários serviços de interesse -->
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="interesse-banho" name="interesse" value="banho">
+                        <label class="form-check-label" for="interesse-banho">Banho</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="interesse-tosa" name="interesse" value="tosa">
+                        <label class="form-check-label" for="interesse-tosa">Tosa</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="interesse-telebusca" name="interesse" value="tele-busca">
+                        <label class="form-check-label" for="interesse-telebusca">Tele-busca</label>
+                    </div>
+                    <div class="form-check">
+                        <!-- checkbox de aceitação obrigatória dos termos -->
+                        <input class="form-check-input" type="checkbox" id="termos" name="termos" required>
+                        <label class="form-check-label" for="termos">Li e aceito os termos de uso <span class="text-danger">*</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- botões de enviar e limpar o formulário -->
+            <button type="submit" class="btn btn-primary mb-4">Cadastrar</button>
+            <button type="reset" class="btn btn-secondary mb-4">Limpar</button>
+        </form>
+        <!-- ===== fim do formulário de cadastro ===== -->
+
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-1">PetShop AuAu - Todos os direitos reservados</p>
+            <p class="mb-1">Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
+            <p class="mb-1">Telefone: (11) 99999-9999 | E-mail: contato@petshopauau.com.br</p>
+            <nav>
+                <a href="index.html">Início</a> |
+                <a href="produtos.html">Produtos</a> |
+                <a href="servicos.html">Serviços</a> |
+                <a href="agendamento.html">Agendamento</a> |
+                <a href="cadastro.html">Cadastre-se</a> |
+                <a href="sobre.html">Sobre</a> |
+                <a href="contato.html">Contato</a>
+            </nav>
+            <!-- data e hora atuais, preenchidas automaticamente pelo JavaScript -->
+            <p class="mb-1">Agora: <span id="data-hora"></span></p>
+            <p>Desenvolvido para fins educacionais - Disciplina Sistemas Web</p>
+        </div>
+    </footer>
+
+    <!-- JS do Bootstrap (necessário para o menu funcionar) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- funções JavaScript próprias do petshop -->
+    <script src="js/funcoes.js"></script>
+</body>
+</html>

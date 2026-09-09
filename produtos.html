@@ -2,74 +2,144 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PetShop AuAu - Produtos</title>
+
+    <!-- CSS do Bootstrap (via CDN) usado para deixar o site mais bonito e responsivo -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- CSS próprio com as customizações do petshop -->
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
     <header>
-        <h1>PetShop AuAu</h1>
-        <nav>
-            <a href="index.html">Início</a> |
-            <a href="produtos.html">Produtos</a> |
-            <a href="servicos.html">Serviços</a> |
-            <a href="sobre.html">Sobre</a> |
-            <a href="contato.html">Contato</a>
+        <!-- barra de navegação feita com o componente Navbar do Bootstrap -->
+        <nav class="navbar navbar-expand-lg menu-azul" data-bs-theme="dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                        <!-- icone de patinha em SVG ao lado do nome do petshop -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-heart-paw mb-1 me-1" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 224c-79.4 0-144 55.5-144 118.2 0 44.1 31.3 74.8 62.3 74.8 17.7 0 34.5-11.3 47.4-19.3 6.9-4.3 14.5-8.6 21.7-10.1 4.1-.8 8.5-.8 12.6 0 7.2 1.5 14.8 5.8 21.7 10.1 12.9 8 29.7 19.3 47.4 19.3 31 0 62.3-30.7 62.3-74.8C400 279.5 335.4 224 256 224zM148.3 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S173.3 96 148.3 96zM363.7 96c-25 0-45.3 24.6-45.3 54.9s20.3 54.9 45.3 54.9 45.3-24.6 45.3-54.9S388.7 96 363.7 96zM92.9 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S112.6 224 92.9 224zM419.1 224c-19.7 0-35.6 19.3-35.6 43.2s15.9 43.2 35.6 43.2 35.6-19.3 35.6-43.2S438.8 224 419.1 224z"/></svg>
+                        PetShop AuAu</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="produtos.html">Produtos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+                        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastre-se</a></li>
+                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
         </nav>
-        <hr>
     </header>
 
-    <main>
-        <h2>Nossos Produtos</h2>
+    <main class="container">
+        <h2 class="mt-4">Nossos Produtos</h2>
 
-        <h3>Acessórios</h3>
+        <!-- ===== categoria: Acessórios ===== -->
+        <h3 class="mt-3">Acessórios</h3>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <img src="img/bola.jpg" class="card-img-top" alt="Cachorro branco cacheado correndo alegre pelo gramado">
+                    <div class="card-body">
+                        <h5 class="card-title">1. Bola de Borracha</h5>
+                        <p class="card-text">Bola de borracha resistente para diversão do seu cão. Tamanho médio.</p>
+                        <p class="card-text valor">R$ 15,90</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <img src="img/cama.jpg" class="card-img-top" alt="Cachorro marrom deitado e sorridente em uma cama cinza de petshop">
+                    <div class="card-body">
+                        <h5 class="card-title">2. Cama para Pet Tam. M</h5>
+                        <p class="card-text">Cama macia e confortável para cães e gatos de porte médio.</p>
+                        <p class="card-text valor">R$ 89,90</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <h4>1. Bola de Borracha</h4>
-        <img src="img/bola.jpg" alt="Bola de borracha para cachorro" width="200">
-        <p>Descrição: Bola de borracha resistente para diversão do seu cão. Tamanho médio.</p>
-        <p><strong>Valor: R$ 15,90</strong></p>
+        <!-- ===== categoria: Rações não perecíveis ===== -->
+        <h3 class="mt-3">Rações não perecíveis</h3>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <img src="img/racao_cao.jpg" class="card-img-top" alt="Tigela azul cheia de ração seca no chão de madeira, com as patinhas de um cachorro ao lado">
+                    <div class="card-body">
+                        <h5 class="card-title">3. Ração Seca Premium Cães Adultos 10kg</h5>
+                        <p class="card-text">Alimento completo e balanceado para cães adultos de porte médio.</p>
+                        <p class="card-text valor">R$ 129,90</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <img src="img/racao_gato.jpg" class="card-img-top" alt="Filhote de gato listrado de olhos verdes sentado sobre fundo branco">
+                    <div class="card-body">
+                        <h5 class="card-title">4. Ração para Gatos Filhotes 10kg</h5>
+                        <p class="card-text">Alimento sabor frango para gatinhos em crescimento.</p>
+                        <p class="card-text valor">R$ 54,00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <h4>2. Cama para Pet Tam. M</h4>
-        <img src="img/cama.jpg" alt="Cama para pets tamanho M" width="200">
-        <p>Descrição: Cama macia e confortável para cães e gatos de porte médio.</p>
-        <p><strong>Valor: R$ 89,90</strong></p>
+        <!-- ===== categoria: Higiene e Limpeza ===== -->
+        <h3 class="mt-3">Higiene e Limpeza</h3>
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <img src="img/tapete.jpg" class="card-img-top" alt="Filhote de cachorro com orelhas compridas espiando por cima de um travesseiro rosa">
+                    <div class="card-body">
+                        <h5 class="card-title">5. Tapete Higiênico 30 unidades</h5>
+                        <p class="card-text">Tapete higiênico com gel absorvente, pacote com 30 unidades.</p>
+                        <p class="card-text valor">R$ 35,50</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <img src="img/fralda.jpg" class="card-img-top" alt="Cachorro preto e branco sorridente de coleira verde, acompanhado de uma pessoa">
+                    <div class="card-body">
+                        <h5 class="card-title">6. Fralda Geriátrica Pet P (10 un)</h5>
+                        <p class="card-text">Fralda descartável para cães idosos ou em recuperação, tamanho P.</p>
+                        <p class="card-text valor">R$ 42,00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <h3>Rações não perecíveis</h3>
-
-        <h4>3. Ração Seca Premium Cães Adultos 10kg</h4>
-        <img src="img/racao_cao.jpg" alt="Ração seca premium para cães adultos" width="200">
-        <p>Descrição: Alimento completo e balanceado para cães adultos de porte médio.</p>
-        <p><strong>Valor: R$ 129,90</strong></p>
-
-        <h4>4. Ração para Gatos Filhotes 10kg</h4>
-        <img src="img/racao_gato.jpg" alt="Ração para gatos filhotes" width="200">
-        <p>Descrição: Alimento sabor frango para gatinhos em crescimento.</p>
-        <p><strong>Valor: R$ 54,00</strong></p>
-
-        <h3>Higiene e Limpeza</h3>
-
-        <h4>5. Tapete Higiênico 30 unidades</h4>
-        <img src="img/tapete.jpg" alt="Tapete higiênico para cães" width="200">
-        <p>Descrição: Tapete higiênico com gel absorvente, pacote com 30 unidades.</p>
-        <p><strong>Valor: R$ 35,50</strong></p>
-
-        <h4>6. Fralda Geriátrica Pet P (10 un)</h4>
-        <img src="img/fralda.jpg" alt="Fralda geriátrica para pets tamanho P" width="200">
-        <p>Descrição: Fralda descartável para cães idosos ou em recuperação, tamanho P.</p>
-        <p><strong>Valor: R$ 42,00</strong></p>
     </main>
 
-    <footer>
-        <hr>
-        <p>PetShop AuAu - Todos os direitos reservados</p>
-        <p>Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
-        <p>Telefone: (11) 99999-9999 | E-mail: contato@petshopauau.com.br</p>
-        <nav>
-            <a href="index.html">Início</a> |
-            <a href="produtos.html">Produtos</a> |
-            <a href="servicos.html">Serviços</a> |
-            <a href="sobre.html">Sobre</a> |
-            <a href="contato.html">Contato</a>
-        </nav>
-        <p>Desenvolvido para fins educacionais - Disciplina Sistemas Web</p>
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-1">PetShop AuAu - Todos os direitos reservados</p>
+            <p class="mb-1">Endereço: Rua das Flores, 123 - Bairro Centro - Cidade/UF</p>
+            <p class="mb-1">Telefone: (11) 99999-9999 | E-mail: contato@petshopauau.com.br</p>
+            <nav>
+                <a href="index.html">Início</a> |
+                <a href="produtos.html">Produtos</a> |
+                <a href="servicos.html">Serviços</a> |
+                <a href="agendamento.html">Agendamento</a> |
+                <a href="cadastro.html">Cadastre-se</a> |
+                <a href="sobre.html">Sobre</a> |
+                <a href="contato.html">Contato</a>
+            </nav>
+            <!-- data e hora atuais, preenchidas automaticamente pelo JavaScript -->
+            <p class="mb-1">Agora: <span id="data-hora"></span></p>
+            <p>Desenvolvido para fins educacionais - Disciplina Sistemas Web</p>
+        </div>
     </footer>
+
+    <!-- JS do Bootstrap (necessário para o menu funcionar) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- funções JavaScript próprias do petshop -->
+    <script src="js/funcoes.js"></script>
 </body>
 </html>

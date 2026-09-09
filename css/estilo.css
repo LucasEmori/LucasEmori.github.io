@@ -1,0 +1,66 @@
+/* ================================================== */
+/*  PetShop AuAu - folha de estilos própria (Fase 2)   */
+/*  Usada junto com o Bootstrap para customizar o site */
+/* ================================================== */
+
+/* fundo e fonte geral do site */
+body {
+    background-color: #f4f9fd;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* cor da barra de menu (navbar) */
+.menu-azul {
+    background-color: #3498db;
+}
+
+/* títulos em um tom de azul mais escuro */
+h1, h2, h3 {
+    color: #1a5276;
+}
+
+/* rodapé azul escuro com letra branca */
+footer {
+    background-color: #1a5276;
+    color: #ffffff;
+    margin-top: 40px;
+    padding-top: 20px;
+    padding-bottom: 10px;
+}
+
+/* links do rodapé em azul claro para dar contraste com o fundo escuro */
+footer a {
+    color: #aed6f1;
+}
+
+/* deixa todas as fotos dos produtos e serviços com o mesmo tamanho */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* tamanho das fotos do carrossel da página inicial */
+.foto-carrossel {
+    height: 340px;
+    object-fit: cover;
+}
+
+/* valor dos produtos e serviços em verde e negrito */
+.valor {
+    color: #1e8449;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* caixinha amarela com o valor estimado do agendamento */
+#caixa-valor {
+    background-color: #fcf3cf;
+    border: 1px dashed #b7950b;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* mensagens de sucesso dos formulários (começam escondidas, o JavaScript mostra) */
+.msg-sucesso {
+    display: none;
+}
